@@ -25,7 +25,7 @@ namespace TraitMod
             Character target,
             int auxInt,
             string auxString,
-            CardData castedCard)
+            Cards.CardRealtimeData castedCard)
         {
             switch(trait)
             {
@@ -52,7 +52,7 @@ namespace TraitMod
             Enums.EventActivation evt,
             Character character, Character target,
             int auxInt, string auxString,
-            CardData castedCard, string trait)
+            Cards.CardRealtimeData castedCard, string trait)
         {
             // 0. 防御：如果 character 是 null，直接跳过
             if (character == null) return;
@@ -125,7 +125,7 @@ namespace TraitMod
             Enums.EventActivation evt,
             Character character, Character target,
             int auxInt, string auxString,
-            CardData card, string trait)
+            Cards.CardRealtimeData card, string trait)
         {
             if (character == null || card == null) return;
 
@@ -137,7 +137,7 @@ namespace TraitMod
             if (character.HeroData == null) return;
 
             TraitData data = Globals.Instance.GetTraitData(trait);
-            int max = 6;
+            int max = data.TimesPerTurn;
 
             // 如果有 venomshadow，次数 +2
             if (character.HaveTrait("shazixnarvenomshadow"))
@@ -177,14 +177,14 @@ namespace TraitMod
             Enums.EventActivation evt,
             Character character, Character target,
             int auxInt, string auxString,
-            CardData card, string trait)
+            Cards.CardRealtimeData card, string trait)
         {
             if (character == null) return;
 
             // 游戏内部判断获得 stealth 时，auxString = "stealth"
             if (auxString != "stealth") return;
 
-            NPC[] npcs = MatchManager.Instance.GetTeamNPC();
+            var npcs = MatchManager.Instance.GetTeamNPC();
             foreach (var npc in npcs)
             {
                 if (npc != null && npc.Alive)
@@ -202,7 +202,7 @@ namespace TraitMod
             Enums.EventActivation evt,
             Character character, Character target,
             int auxInt, string auxString,
-            CardData card, string trait)
+            Cards.CardRealtimeData card, string trait)
         {
             if (character == null || target == null || !target.Alive) return;
 
@@ -224,7 +224,7 @@ namespace TraitMod
                 Character __3,               // target
                 int __4,                     // auxInt
                 string __5,                  // auxString
-                CardData __6,                // castedCard
+                Cards.CardRealtimeData __6,                // castedCard
                 Trait __instance)
             {
                 string trait = __1;
@@ -278,19 +278,19 @@ namespace TraitMod
                 {
                     if (!flag2)
                     {
-                        if (__instance.TeamHaveTrait("shazixnarsilentfang"))
+                        if (__instance.team.TeamHaveTrait("shazixnarsilentfang"))
                         {
                             __result.DamageWhenConsumedPerCharge = 0.5f;
                             __result.ConsumedAtTurnBegin = true;
                         }
-                        if (__instance.TeamHaveTrait("shazixnarvenomousshade"))
+                        if (__instance.team.TeamHaveTrait("shazixnarvenomousshade"))
                         {
                             __result.ResistModifiedPercentagePerStack = -0.3f;
                             __result.ResistModified = Enums.DamageType.All;
                             __result.DamageWhenConsumedPerCharge = 0;
                             __result.ConsumedAtTurn = false;
                         }
-                        if (__instance.TeamHaveTrait("shazixnarvenomshadow"))
+                        if (__instance.team.TeamHaveTrait("shazixnarvenomshadow"))
                         {
                             __result.IncreasedDamageReceivedType = Enums.DamageType.All;
                             __result.IncreasedDirectDamageReceivedPerStack = 0.1f;
@@ -301,19 +301,19 @@ namespace TraitMod
                 {
                     if (!flag)
                     {
-                        if (__instance.TeamHaveTrait("shazixnarsilentfang"))
+                        if (__instance.team.TeamHaveTrait("shazixnarsilentfang"))
                         {
                             __result.DamageWhenConsumedPerCharge = 0.5f;
                             __result.ConsumedAtTurnBegin = true;
                         }
-                        if (__instance.TeamHaveTrait("shazixnarvenomousshade"))
+                        if (__instance.team.TeamHaveTrait("shazixnarvenomousshade"))
                         {
                             __result.ResistModifiedPercentagePerStack = -0.3f;
                             __result.ResistModified = Enums.DamageType.All;
                             __result.DamageWhenConsumedPerCharge = 0;
                             __result.ConsumedAtTurn = false;
                         }
-                        if (__instance.TeamHaveTrait("shazixnarvenomshadow"))
+                        if (__instance.team.TeamHaveTrait("shazixnarvenomshadow"))
                         {
                             __result.IncreasedDamageReceivedType = Enums.DamageType.All;
                             __result.IncreasedDirectDamageReceivedPerStack = 0.1f;
@@ -324,7 +324,7 @@ namespace TraitMod
         }
 
         // 当前卡牌
-        public static CardData currentCard;
+        public static Cards.CardRealtimeData currentCard;
 
         // 每回合使用次数（key 为 subClassName）
         public static Dictionary<string, int> stealthUsesThisTurn = new Dictionary<string, int>();
@@ -335,9 +335,9 @@ namespace TraitMod
         // 1. CastCard Patch
         [HarmonyPatch(typeof(MatchManager), "CastCard")]
         [HarmonyPrefix]
-        public static void CastCard_Prefix(ref CardItem theCardItem, ref CardData _card)
+        public static void CastCard_Prefix(ref CardItem theCardItem, ref Cards.CardRealtimeData _card)
         {
-            CardData _cardActive = theCardItem != null ? theCardItem.CardData : _card;
+            Cards.CardRealtimeData _cardActive = theCardItem != null ? theCardItem.CardData : _card;
 
             // 复制源代码中的过滤逻辑，确保 currentCard 是主动使用的牌
             if (!_cardActive.AutoplayDraw &&

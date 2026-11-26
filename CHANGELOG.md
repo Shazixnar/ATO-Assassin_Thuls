@@ -1,3 +1,7 @@
+# 1.0.5
+
+Update for the current game version (2026.11.26).
+
 # 1.0.4
 
 Fix a bug about **Venomshadow** and change the behave and sound of **Nick**.
