@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -127,7 +127,15 @@ namespace TraitMod
             int auxInt, string auxString,
             Cards.CardRealtimeData card, string trait)
         {
-            if (character == null || card == null) return;
+            if (character == null) return;
+
+            if (evt == Enums.EventActivation.BeginCombat)
+            {
+                Globals.Instance.GetTraitData(trait).TimesPerTurn = 6;
+                return;
+            }
+
+            if (card == null) return;
 
             // 必须是小型武器
             bool isSmallWeapon = card.GetCardTypes().Contains(Enums.CardType.Small_Weapon);
@@ -142,7 +150,6 @@ namespace TraitMod
             // 如果有 venomshadow，次数 +2
             if (character.HaveTrait("shazixnarvenomshadow"))
                 max += 2;
-                Globals.Instance.GetTraitData("shazixnarsilentfang").TimesPerTurn = max;
 
             // 读取已用次数
             int used = 0;
@@ -418,6 +425,22 @@ namespace TraitMod
             return true; // 不阻止正常清除
         }
 
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(Character), "SetEvent")]
+        public static void Character_SetEvent_Prefix(Character __instance, Enums.EventActivation theEvent)
+        {
+            if (theEvent != Enums.EventActivation.BeginCombat || __instance == null) return;
+
+            if (__instance.HaveTrait("shazixnarsilentfang"))
+                Globals.Instance.GetTraitData("shazixnarsilentfang").TimesPerTurn = 6;
+
+            if (__instance.HaveTrait("shazixnarshadowexecution"))
+            {
+                string subClassName = Traverse.Create(__instance).Field("subclassName").GetValue<string>();
+                if (!string.IsNullOrEmpty(subClassName))
+                    shadowExecutionUsed.Remove(subClassName);
+            }
+        }
         [HarmonyPatch(typeof(Character), "BeginTurn")]
         [HarmonyPostfix]
         public static void Character_BeginTurn_Postfix(Character __instance)

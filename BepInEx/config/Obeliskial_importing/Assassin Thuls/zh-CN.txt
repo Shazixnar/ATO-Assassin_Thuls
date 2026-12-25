@@ -1,0 +1,17 @@
+shazixnarnightstalker=夜行者
+shazixnarnightstalker_description=战斗开始时获得 2 潜行。<br>打出一张“技能”或“附魔”牌时，不会失去潜行层数。（2 次／回合）
+shazixnarshadowexecution=绝杀之影
+shazixnarshadowexecution_description=潜行 +1。夜行者每回合有额外两次机会。<br>每场战斗一次，打出一张“近战攻击”牌时，不会失去潜行层数，且当次享受双倍潜行加成。
+shazixnarsilentfang=暗中毒刃
+shazixnarsilentfang_description=中毒 +1。敌人身上的中毒会在回合开始时造成一半伤害，回合结束时造成另一半伤害。<br>打出一张“小型武器”牌时，在你的手牌中加入一张“迅切”牌， 5% 的概率获得腐化版本。（6 次／回合）
+shazixnarvenomousshade=毒隐猎杀
+shazixnarvenomousshade_description=夜行者每回合有额外两次机会。<br>敌人身上的中毒不会再造成伤害，每层降低 0.3% 所有抗性。<br>当你获得潜行时，对所有敌人施加 5 中毒。
+shazixnarvenomshadow=剧毒刃影
+shazixnarvenomshadow_description=暗中毒刃每回合有额外两次机会，且概率提升为 10%。<br>当你造成伤害时，对目标施加 1 中毒。敌人身上的每层中毒会提升 0.1 承受伤害。
+c_silentfangnick_name=迅切
+traits_nightstalker=夜行者
+traits_shadowexecution=绝杀之影
+traits_silentfang=暗中毒刃
+traits_venomousshade=毒隐猎杀
+traits_venomshadow=剧毒刃影
+traits_shazixnarvenomousshadow=剧毒刃影

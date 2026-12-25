@@ -1,10 +1,10 @@
 {
     "name": "Assassin_Thuls",
-    "version_number": "1.0.5",
+    "version_number": "1.0.9",
     "website_url": "https://github.com/Shazixnar/ATO-Assassin_Thuls",
-    "description": "redo Thuls' traits",
+    "description": "redo Thuls' traits (unofficial AtO 1.8 build)",
     "dependencies": [
-        "meds-Obeliskial_Essentials-2.0.3",
-        "meds-Obeliskial_Content-1.7.6"
+        "Shazixnar-Obeliskial_Essentials-2.0.5",
+        "Shazixnar-Obeliskial_Content-1.7.13"
     ]
 }
